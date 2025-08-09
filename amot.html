@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Meu Amor ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+        height: 100vh;
+        overflow: hidden;
+    }
+    h1 {
+        color: #fff;
+        font-size: 2em;
+        margin-top: 60px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    button {
+        font-size: 1.2em;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+        z-index: 10;
+        position: relative;
+    }
+    #yes {
+        background: #ff4f70;
+        color: white;
+    }
+    #no {
+        background: #999;
+        color: white;
+        position: absolute;
+    }
+    #message {
+        display: none;
+        font-size: 1.8em;
+        color: white;
+        margin-top: 30px;
+        animation: fadeIn 2s forwards, pulse 1s infinite alternate;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.8);}
+        to {opacity: 1; transform: scale(1);}
+    }
+    @keyframes pulse {
+        from {transform: scale(1);}
+        to {transform: scale(1.1);}
+    }
+    .heart {
+        position: fixed;
+        top: -10px;
+        color: rgba(255, 0, 80, 0.8);
+        font-size: 24px;
+        animation: fall linear forwards;
+    }
+    @keyframes fall {
+        to {transform: translateY(110vh);}
+    }
+</style>
+</head>
+<body>
+
+<h1>Me da o C* </h1>
+<button id="yes">Sim 😍</button>
+<button id="no">Não 😅</button>
+<div id="message">Brincadeira, Eu te amo meu amor! 💖💋</div>
+
+<audio id="music" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const music = document.getElementById("music");
+
+    // Botão "Não" foge
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // Quando clicar no "Sim"
+    yesBtn.addEventListener("click", () => {
+        message.style.display = "block";
+        startHearts();
+    });
+
+    // Criar corações caindo
+    function startHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 20 + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }, 300);
+    }
+</script>
+
+</body>
+</html>
